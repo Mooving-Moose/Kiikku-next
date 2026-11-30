@@ -232,6 +232,7 @@ const [blogPosts, setBlogPosts] = useState<
 >([]);
 
 const t = content[lang];
+const cateringShopUrl = `https://staging.quickbar.fi/shop/kiikun-catering-test?lang=${lang}`;
 
 useEffect(() => {
   client
@@ -263,7 +264,7 @@ useEffect(() => {
           <nav className="links" aria-label="Main navigation">
             <a href="#menu">{t.nav.menu}</a>
             <a href="#hupikioski">{t.nav.hupikioski}</a>
-            <a href="#catering">{t.nav.catering}</a>
+            <a href={cateringShopUrl}>{t.nav.catering}</a>
             <a href="#events">{t.nav.events}</a>
             <a href="#location">{t.nav.location}</a>
             <a href="#contact">{t.nav.contact}</a>
@@ -308,7 +309,7 @@ useEffect(() => {
           <nav className="mobile-nav-panel" aria-label="Mobile navigation">
             <a href="#menu" onClick={() => setMenuOpen(false)}>{t.nav.menu}</a>
             <a href="#hupikioski" onClick={() => setMenuOpen(false)}>{t.nav.hupikioski}</a>
-            <a href="#catering" onClick={() => setMenuOpen(false)}>{t.nav.catering}</a>
+            <a href={cateringShopUrl} onClick={() => setMenuOpen(false)}>{t.nav.catering}</a>
             <a href="#events" onClick={() => setMenuOpen(false)}>{t.nav.events}</a>
             <a href="#location" onClick={() => setMenuOpen(false)}>{t.nav.location}</a>
             <a href="#contact" onClick={() => setMenuOpen(false)}>{t.nav.contact}</a>
