@@ -9,8 +9,8 @@ type Lang = 'en' | 'fi';
 
 const KIIKKU_ADDRESS = 'Hupisaarten Kaupunginpuisto, 90100 Oulu';
 const KIIKKU_MAPS_QUERY = 'Hupisaarten Kaupunginpuisto, 90100 Oulu';
-const KIIKKU_HOURS_FI = 'Loka- ja marraskuu lauantai ja sunnuntai 10–16';
-const KIIKKU_HOURS_EN = 'October and November Saturday and Sunday 10–16';
+const KIIKKU_HOURS_FI = 'Talvikaudella 2026–2027 olemme auki viikonloppuisin säävarauksella. Tarkista aukiolo blogistamme tai Instagram-sivuiltamme!';
+const KIIKKU_HOURS_EN = 'During the 2026–2027 winter season, we’re open on weekends, weather permitting. Check our blog or Instagram for the latest opening hours!';
 
 const content = {
   en: {
