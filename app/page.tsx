@@ -238,7 +238,7 @@ const [blogPosts, setBlogPosts] = useState<
 >([]);
 
 const t = content[lang];
-const cateringShopUrl = `https://staging.quickbar.fi/shop/kiikun-catering-test?lang=${lang}`;
+const cateringShopUrl = `https://quickbar.fi/t/kiikkucatering?lang=${lang}`;
 const cateringShopCard = (
   <aside className="catering-shop-card">
     <Image
