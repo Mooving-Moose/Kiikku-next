@@ -86,6 +86,9 @@ const content = {
       title: 'Catering for celebrations and meetings in Oulu',
       description: 'From meeting refreshments to celebration buffets, we plan the menu around your event. Ask about tableware hire and delivery to your venue.',
       request: 'Request a catering quote',
+      shopTitle: 'Online shop',
+      shopDescription: 'Browse catering menus, tableware hire and delivery.',
+      shopLink: 'Open the catering shop',
       contact: 'Tell us the date, number of guests and venue.',
       subject: 'Catering quote request – Kahvila Kiikku',
     },
@@ -185,6 +188,9 @@ const content = {
       title: 'Cateringia juhliin ja kokouksiin Oulussa',
       description: 'Suunnittelemme tilaisuuteesi sopivat tarjoilut kokouskahveista juhlabuffettiin. Samalla voit kysyä vuokra-astioita ja kuljetusta juhlapaikalle.',
       request: 'Pyydä catering-tarjous',
+      shopTitle: 'Verkkokauppa',
+      shopDescription: 'Tutustu catering-menuihin, vuokra-astioihin ja kuljetukseen.',
+      shopLink: 'Avaa catering-verkkokauppa',
       contact: 'Kerro tilaisuuden päivämäärä, henkilömäärä ja paikka.',
       subject: 'Catering-tarjouspyyntö – Kahvila Kiikku',
     },
@@ -233,6 +239,20 @@ const [blogPosts, setBlogPosts] = useState<
 
 const t = content[lang];
 const cateringShopUrl = `https://staging.quickbar.fi/shop/kiikun-catering-test?lang=${lang}`;
+const cateringShopCard = (
+  <aside className="catering-shop-card">
+    <Image
+      src="/images/kiikku-catering.webp"
+      alt=""
+      width={720}
+      height={540}
+      sizes="(max-width: 900px) 100vw, 280px"
+    />
+    <h3 className="serif">{t.catering.shopTitle}</h3>
+    <p>{t.catering.shopDescription}</p>
+    <a className="primary" href={cateringShopUrl}>{t.catering.shopLink}</a>
+  </aside>
+);
 
 useEffect(() => {
   client
@@ -330,44 +350,47 @@ useEffect(() => {
               <a className="secondary" href="#menu">{t.hero.secondary}</a>
             </div>
           </div>
-          <aside className="desktop-blog-card">
-            <div className="float-icon">✉</div>
-            <p className="blog-label">KIIKUN BLOGI</p>
-            <h3 className="serif">{t.hero.eventTitle}</h3>
-            <p>{t.hero.eventText}</p>
-            {blogPosts.length > 0 && (
-              <div className="blog-list">
-               {blogPosts.map((post) => (
-                 <article className="blog-item" key={`${post.publishedAt}-${post.title}`}>
-                    <time>
-                      {new Date(post.publishedAt).toLocaleDateString(
-                        lang === 'fi' ? 'fi-FI' : 'en-GB'
-                     )}
-                    </time>
-                     <h4>
-                       {post.slug?.current ? (
-                         <a href={`/blogi/${post.slug.current}`}>
-                           {post.title}
-                         </a>
-                       ) : (
-                         post.title
+          <div className="desktop-hero-cards">
+            <aside className="desktop-blog-card">
+              <div className="float-icon">✉</div>
+              <p className="blog-label">KIIKUN BLOGI</p>
+              <h3 className="serif">{t.hero.eventTitle}</h3>
+              <p>{t.hero.eventText}</p>
+              {blogPosts.length > 0 && (
+                <div className="blog-list">
+                 {blogPosts.map((post) => (
+                   <article className="blog-item" key={`${post.publishedAt}-${post.title}`}>
+                      <time>
+                        {new Date(post.publishedAt).toLocaleDateString(
+                          lang === 'fi' ? 'fi-FI' : 'en-GB'
                        )}
-                      </h4>
-                      {post.excerpt && <p>{post.excerpt}</p>}
-                  </article>
-                 ))}
-            </div>
-            )}
-
-            <a className="dark-button" href="mailto:kahvilakiikku@gmail.com">
-              {t.hero.email}
-            </a>
-          </aside>
+                      </time>
+                       <h4>
+                         {post.slug?.current ? (
+                           <a href={`/blogi/${post.slug.current}`}>
+                             {post.title}
+                           </a>
+                         ) : (
+                           post.title
+                         )}
+                        </h4>
+                        {post.excerpt && <p>{post.excerpt}</p>}
+                    </article>
+                   ))}
+              </div>
+              )}
+  
+              <a className="dark-button" href="mailto:kahvilakiikku@gmail.com">
+                {t.hero.email}
+              </a>
+            </aside>
+            {cateringShopCard}
+          </div>
         </div>
       </section>
       
       <section className="mobile-blog-section">
-        <div className="container">
+        <div className="container mobile-hero-cards">
           <div className="mobile-blog-card">
            <div className="float-icon">✉</div>
             <h3 className="serif">{t.hero.eventTitle}</h3>
@@ -401,6 +424,7 @@ useEffect(() => {
               {t.hero.email}
             </a>
           </div>
+          {cateringShopCard}
         </div>
       </section>
       <section className="split" id="kiikku">
