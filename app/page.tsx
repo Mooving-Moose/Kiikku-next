@@ -19,6 +19,7 @@ const content = {
       kiikku: 'Kiikku',
       menu: 'Menu',
       hupikioski: 'Hupikioski',
+      catering: 'Catering',
       events: 'Private events',
       location: 'Location',
       contact: 'Contact',
@@ -81,6 +82,13 @@ const content = {
       items: ['Coffee & tea', 'Sweet treats', 'Savoury snacks', 'Soft drinks', 'Wine & beer', 'Theatre snacks'],
       link: 'Quickbar Pre-orders',
     },
+    catering: {
+      title: 'Catering for celebrations and meetings in Oulu',
+      description: 'From meeting refreshments to celebration buffets, we plan the menu around your event. Ask about tableware hire and delivery to your venue.',
+      request: 'Request a catering quote',
+      contact: 'Tell us the date, number of guests and venue.',
+      subject: 'Catering quote request – Kahvila Kiikku',
+    },
     events: {
       label: 'Private events',
       title: 'Celebrations and gatherings at Kiikku',
@@ -110,6 +118,7 @@ const content = {
       kiikku: 'Kiikku',
       menu: 'Menu',
       hupikioski: 'Hupikioski',
+      catering: 'Catering',
       events: 'Yksityistilaisuudet',
       location: 'Sijainti',
       contact: 'Yhteystiedot',
@@ -171,6 +180,13 @@ const content = {
       available: 'Saatavilla Hupikioskista',
       items: ['Kahvi & tee', 'Makeat herkut', 'Suolaiset tuotteet', 'Virvokkeet', 'Viinit & oluet', 'Teatterieväät'],
       link: 'Quickbar ennakkotilaukset',
+    },
+    catering: {
+      title: 'Cateringia juhliin ja kokouksiin Oulussa',
+      description: 'Suunnittelemme tilaisuuteesi sopivat tarjoilut kokouskahveista juhlabuffettiin. Samalla voit kysyä vuokra-astioita ja kuljetusta juhlapaikalle.',
+      request: 'Pyydä catering-tarjous',
+      contact: 'Kerro tilaisuuden päivämäärä, henkilömäärä ja paikka.',
+      subject: 'Catering-tarjouspyyntö – Kahvila Kiikku',
     },
     events: {
       label: 'Yksityistilaisuudet',
@@ -247,6 +263,7 @@ useEffect(() => {
           <nav className="links" aria-label="Main navigation">
             <a href="#menu">{t.nav.menu}</a>
             <a href="#hupikioski">{t.nav.hupikioski}</a>
+            <a href="#catering">{t.nav.catering}</a>
             <a href="#events">{t.nav.events}</a>
             <a href="#location">{t.nav.location}</a>
             <a href="#contact">{t.nav.contact}</a>
@@ -291,6 +308,7 @@ useEffect(() => {
           <nav className="mobile-nav-panel" aria-label="Mobile navigation">
             <a href="#menu" onClick={() => setMenuOpen(false)}>{t.nav.menu}</a>
             <a href="#hupikioski" onClick={() => setMenuOpen(false)}>{t.nav.hupikioski}</a>
+            <a href="#catering" onClick={() => setMenuOpen(false)}>{t.nav.catering}</a>
             <a href="#events" onClick={() => setMenuOpen(false)}>{t.nav.events}</a>
             <a href="#location" onClick={() => setMenuOpen(false)}>{t.nav.location}</a>
             <a href="#contact" onClick={() => setMenuOpen(false)}>{t.nav.contact}</a>
@@ -502,6 +520,28 @@ useEffect(() => {
             </div>
             <a className="hupi-link" href="https://www.quickbar.fi" target="_blank" rel="noopener noreferrer">{t.hupi.link}</a>
           </div>
+        </div>
+      </section>
+
+      <section className="catering-section" id="catering" aria-labelledby="catering-title">
+        <div className="container catering-panel">
+          <div>
+            <p className="label">{t.nav.catering}</p>
+            <h2 className="serif h2" id="catering-title">{t.catering.title}</h2>
+            <p className="copy">{t.catering.description}</p>
+            <p className="copy">{t.catering.contact}</p>
+            <a className="primary inline-primary" href={`mailto:kahvilakiikku@gmail.com?subject=${encodeURIComponent(t.catering.subject)}`}>
+              {t.catering.request}
+            </a>
+          </div>
+          <Image
+            src="/images/kiikku-catering.webp"
+            alt=""
+            width={720}
+            height={540}
+            sizes="(max-width: 760px) 100vw, 48vw"
+            className="catering-photo"
+          />
         </div>
       </section>
 

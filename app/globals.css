@@ -1235,3 +1235,27 @@ footer {
     font-size: 14px;
   }
 }
+
+.catering-section {
+  padding: clamp(36px, 7vw, 88px) 0;
+  background: var(--cream);
+  scroll-margin-top: 115px;
+}
+
+.catering-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 5vw, 64px);
+}
+
+.catering-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 28px;
+}
+
+@media (max-width: 760px) {
+  .catering-panel { grid-template-columns: minmax(0, 1fr); }
+}
