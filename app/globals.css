@@ -1273,3 +1273,15 @@ footer {
   line-height: 1.4;
   box-shadow: none;
 }
+
+@media (max-width: 900px) {
+  .catering-shop-card {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .catering-shop-card img {
+    order: 1;
+    margin: 16px 0 0;
+  }
+}
