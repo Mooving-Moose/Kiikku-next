@@ -337,7 +337,7 @@ useEffect(() => {
               <a className="primary" href={`https://quickbar.fi/t/kiikkucatering/p/kiikku-moonlight-barbeque?lang=${lang}`}>{lang === 'fi' ? 'Osta verkkokaupasta' : 'Buy in the shop'} <span aria-hidden="true">→</span></a>
             </div>
           </div>
-          <video className="grill-film" key={String(playGrill)} autoPlay={playGrill} loop muted playsInline controls preload="metadata"
+          <video className="grill-film" key={String(playGrill)} autoPlay={playGrill} loop muted playsInline disablePictureInPicture disableRemotePlayback preload="metadata"
             poster="/images/moonlight-hiillos.jpg" aria-label={lang === 'fi' ? 'Liekit Kiikun grillipöydässä' : 'Flames at Kiikku’s grill table'}>
             <source src="/images/moonlight-hiillos.mp4" type="video/mp4" />
           </video>
@@ -347,8 +347,9 @@ useEffect(() => {
       <div className="container catering-shop-wrap">
           <section className="catering-shop-card" aria-labelledby="catering-shop-heading">
             <Image
-              src="/images/grillilauta.webp"
-              alt=""
+              src="https://quickbar.fi/webshop/kiikku-catalog-2026/013.webp"
+              unoptimized
+              alt="Prosciutto e melone"
               width={720}
               height={540}
               sizes="(max-width: 900px) calc(100vw - 32px), (max-width: 1220px) 42vw, 500px"
