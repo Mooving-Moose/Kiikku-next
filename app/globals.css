@@ -284,7 +284,7 @@ a.button {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(16,37,27,.92), rgba(16,37,27,.54), rgba(0,0,0,.18));
+  background: linear-gradient(90deg, rgba(6,23,56,.82), rgba(8,28,63,.38), rgba(4,17,45,.12));
 }
 
 .hero-grid {
@@ -1285,3 +1285,17 @@ footer {
     margin: 16px 0 0;
   }
 }
+
+.winter-photo-note {
+  display: block;
+  width: fit-content;
+  margin: 0 0 .65rem;
+  padding: .2rem .55rem;
+  border-radius: .3rem;
+  background: #10233e;
+  color: #fff;
+  font: 500 .78rem/1.5 system-ui, sans-serif;
+}
+.rounded-img:has(.winter-photo-note) { position: relative; }
+.rounded-img .winter-photo-note { position: absolute; bottom: .4rem; left: .75rem; }
+@media (max-width: 900px) { .catering-shop-card .winter-photo-note { order: 2; } }
