@@ -332,7 +332,7 @@ useEffect(() => {
           <div className="hero-intro">
             <p className="eyebrow">Kahvila Kiikku · Oulu</p>
             <h1 className="serif">Moonlight<br />Barbeque</h1>
-            <p>{lang === 'fi' ? '8–20 henkilöä' : '8–20 guests'}</p>
+            <p>{lang === 'fi' ? 'Vain Kiikussa · 8–20 henkilöä' : 'Only at Kiikku · 8–20 guests'}</p>
             <div className="cta-row">
               <a className="primary" href={`https://quickbar.fi/t/kiikkucatering/p/kiikku-moonlight-barbeque?lang=${lang}`}>{lang === 'fi' ? 'Osta verkkokaupasta' : 'Buy in the shop'} <span aria-hidden="true">→</span></a>
             </div>
