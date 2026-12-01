@@ -1327,9 +1327,10 @@ footer {
 .moonlight-stage video::-webkit-media-controls-start-playback-button { display: none !important; }
 @media (max-width: 600px) {
   .moonlight-stage .grill-film {
-    height: calc(min(105vw, 55svh) + 60px);
+    height: min(calc(min(105vw, 55svh) + 100px), 64svh);
     aspect-ratio: auto;
     object-fit: cover;
-    object-position: center min(0px, calc(50% + 30px));
+    object-position: center min(0px, calc(50% + 50px));
   }
+  .moonlight-stage .hero-intro { top: 3%; }
 }
