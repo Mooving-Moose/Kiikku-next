@@ -1289,7 +1289,7 @@ footer {
 .hero { min-height: 0; padding: 130px 0 38px; background: #101c2a; }
 .hero::after { display: none; }
 .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); }
-.grill-film { display: block; width: auto; height: auto; max-width: 100%; max-height: 540px; aspect-ratio: 9 / 16; margin: auto; border-radius: 14px; background: #08111c; }
+.grill-film { display: block; width: auto; height: auto; max-width: 100%; max-height: 600px; aspect-ratio: 3 / 4; margin: auto; border-radius: 14px; background: #08111c; }
 .catering-shop-wrap { padding-block: 28px; }
 .catering-shop-card { display: grid; grid-template-columns: minmax(180px, 30%) 1fr; gap: 8px 26px; align-items: center; }
 .catering-shop-card img { grid-row: 1 / 4; width: 100%; height: 230px; object-fit: contain; background: #f5f0e9; margin: 0; }
@@ -1300,7 +1300,12 @@ footer {
   .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .hero-intro h1 { font-size: clamp(36px, 9.5vw, 58px); }
   .hero-intro h2 { font-size: clamp(22px, 5vw, 32px); margin-top: 8px; }
-  .grill-film { max-height: min(52svh, 440px); }
+  .grill-film { width: 100%; max-height: none; }
+  @media (max-width: 600px) {
+    .hero .hero-grid { width: 100%; max-width: none; padding-inline: 0; }
+    .hero-intro { padding-inline: 16px; }
+    .grill-film { border-radius: 0; }
+  }
   .catering-shop-card { display: flex; align-items: stretch; }
   .catering-shop-card img { order: 0; width: 100%; height: 220px; }
 }

@@ -339,9 +339,9 @@ useEffect(() => {
               <a className="secondary" href="#menu">{t.hero.secondary}</a>
             </div>
           </div>
-          <video className="grill-film" key={String(playGrill)} autoPlay={playGrill} muted playsInline controls preload="metadata"
-            poster="/images/kiikku-grillituli.webp" aria-label={lang === 'fi' ? 'Liekit Kiikun grillipöydässä' : 'Flames at Kiikku’s grill table'}>
-            <source src="/images/kiikku-grillituli.mp4" type="video/mp4" />
+          <video className="grill-film" key={String(playGrill)} autoPlay={playGrill} loop muted playsInline controls preload="metadata"
+            poster="/images/grillipiha.webp" aria-label={lang === 'fi' ? 'Liekit Kiikun grillipöydässä' : 'Flames at Kiikku’s grill table'}>
+            <source src="/images/grillipiha.mp4" type="video/mp4" />
           </video>
         </div>
       </section>
@@ -349,7 +349,7 @@ useEffect(() => {
       <div className="container catering-shop-wrap">
           <section className="catering-shop-card" aria-labelledby="catering-shop-heading">
             <Image
-              src="/images/kiikku-grillitarjoilu.webp"
+              src="/images/grillilauta.webp"
               alt=""
               width={720}
               height={540}
@@ -395,7 +395,7 @@ useEffect(() => {
       <section className="split" id="kiikku">
         <div className="container split-grid">
           <div className="rounded-img">
-            <Image src="/images/kiikku-talvijulkisivu.webp" alt={lang === 'fi' ? 'Kahvila Kiikun valaistu terassi talvi-iltana' : 'The illuminated terrace of Kahvila Kiikku on a winter evening'} width={2048} height={1536} />
+            <Image src="/images/talvipolku.webp" alt={lang === 'fi' ? 'Lumiset puut ja valaistu puistopolku Kiikun vieressä' : 'A snowy, lamplit park path beside Kahvila Kiikku'} width={944} height={1120} />
           </div>
           <div>
             <p className="label">{t.welcome.label}</p>
