@@ -320,9 +320,10 @@ useEffect(() => {
       </header>
 
       <section className="hero" id="top">
-        <Image src="/images/moonlight-pergola.webp" alt={lang === 'fi' ? 'Grillipöydän liekit Kiikun talvisessa pergolassa' : 'Flames at the grill table in Kiikku’s winter pergola'} fill className="hero-bg" priority />
+        <Image src="/images/moonlight-talvi.webp" alt={lang === 'fi' ? 'Grillipöydän liekit Kiikun talvisessa pergolassa' : 'Flames at the grill table in Kiikku’s winter pergola'} fill className="hero-bg" priority />
         <div className="container hero-grid">
           <div className="hero-intro">
+            <small className="winter-photo-note">{lang === 'fi' ? 'Tekoälyllä luotu havainnekuva' : 'AI-generated illustration'}</small>
             <p className="eyebrow">{t.hero.eyebrow}</p>
             <h1 className="serif">Moonlight Barbeque</h1>
             <h2 className="serif">{lang === 'fi' ? 'Grilli-ilta Kiikun pergolassa' : 'Winter grill dinner at Kiikku'}</h2>
@@ -340,6 +341,7 @@ useEffect(() => {
               height={540}
               sizes="(max-width: 900px) calc(100vw - 32px), (max-width: 1220px) 42vw, 500px"
             />
+            <small className="winter-photo-note">{lang === 'fi' ? 'Tekoälyllä luotu havainnekuva' : 'AI-generated illustration'}</small>
             <h2 className="serif" id="catering-shop-heading">{t.catering.shopTitle}</h2>
             <p>{t.catering.shopDescription}</p>
             <a className="primary" href={cateringShopUrl}>
@@ -381,7 +383,8 @@ useEffect(() => {
       <section className="split" id="kiikku">
         <div className="container split-grid">
           <div className="rounded-img">
-            <Image src="/images/kiikku-talvikahvi.webp" alt={lang === 'fi' ? 'Kuumaa kahvia ja korvapuusteja talvisessa pergolassa' : 'Hot coffee and cinnamon buns in the winter pergola'} width={900} height={1200} />
+            <Image src="/images/kiikku-talvipuisto.webp" alt={lang === 'fi' ? 'Lunta ja huurretta koivunoksilla sinisenä talvi-iltana' : 'Snow and frost on birch branches at blue hour'} width={900} height={1200} />
+            <small className="winter-photo-note">{lang === 'fi' ? 'Tekoälyllä luotu havainnekuva' : 'AI-generated illustration'}</small>
           </div>
           <div>
             <p className="label">{t.welcome.label}</p>
