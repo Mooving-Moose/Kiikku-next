@@ -328,20 +328,18 @@ useEffect(() => {
       </header>
 
       <section className="hero" id="top">
-        <div className="container hero-grid">
+        <div className="moonlight-stage">
           <div className="hero-intro">
-            <p className="eyebrow">{t.hero.eyebrow}</p>
-            <h1 className="serif">Moonlight Barbeque</h1>
-            <h2 className="serif">{lang === 'fi' ? 'Grilli-ilta Kiikun pergolassa' : 'Winter grill dinner at Kiikku'}</h2>
-            <p>{lang === 'fi' ? '65 €/hlö · 8–20 henkilöä' : '€65 per person · 8–20 guests'}</p>
+            <p className="eyebrow">Kahvila Kiikku · Oulu</p>
+            <h1 className="serif">Moonlight<br />Barbeque</h1>
+            <p>{lang === 'fi' ? '8–20 henkilöä' : '8–20 guests'}</p>
             <div className="cta-row">
               <a className="primary" href={`https://quickbar.fi/t/kiikkucatering/p/kiikku-moonlight-barbeque?lang=${lang}`}>{lang === 'fi' ? 'Osta verkkokaupasta' : 'Buy in the shop'} <span aria-hidden="true">→</span></a>
-              <a className="secondary" href="#menu">{t.hero.secondary}</a>
             </div>
           </div>
           <video className="grill-film" key={String(playGrill)} autoPlay={playGrill} loop muted playsInline controls preload="metadata"
-            poster="/images/grillipiha.webp" aria-label={lang === 'fi' ? 'Liekit Kiikun grillipöydässä' : 'Flames at Kiikku’s grill table'}>
-            <source src="/images/grillipiha.mp4" type="video/mp4" />
+            poster="/images/moonlight-hiillos.jpg" aria-label={lang === 'fi' ? 'Liekit Kiikun grillipöydässä' : 'Flames at Kiikku’s grill table'}>
+            <source src="/images/moonlight-hiillos.mp4" type="video/mp4" />
           </video>
         </div>
       </section>
