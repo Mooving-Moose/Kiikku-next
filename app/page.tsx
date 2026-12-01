@@ -324,15 +324,15 @@ useEffect(() => {
       </header>
 
       <section className="hero" id="top">
-        <Image src="/images/hero-greenhouse.jpg" alt="Kahvila Kiikku summer atmosphere" fill className="hero-bg" priority />
+        <Image src="/images/moonlight-pergola.webp" alt={lang === 'fi' ? 'Grillipöydän liekit Kiikun talvisessa pergolassa' : 'Flames at the grill table in Kiikku’s winter pergola'} fill className="hero-bg" priority />
         <div className="container hero-grid">
           <div className="hero-intro">
             <p className="eyebrow">{t.hero.eyebrow}</p>
-            <h1 className="serif">{t.hero.title}</h1>
-            <h2 className="serif">{t.hero.subtitle}</h2>
-            <p>{t.hero.text}</p>
+            <h1 className="serif">Moonlight Barbeque</h1>
+            <h2 className="serif">{lang === 'fi' ? 'Grilli-ilta Kiikun pergolassa' : 'Winter grill dinner at Kiikku'}</h2>
+            <p>{lang === 'fi' ? '65 €/hlö · 8–20 henkilöä' : '€65 per person · 8–20 guests'}</p>
             <div className="cta-row">
-              <a className="secondary" href="#kiikku">{t.hero.primary} <span>→</span></a>
+              <a className="primary" href={`https://quickbar.fi/t/kiikkucatering/p/kiikku-moonlight-barbeque?lang=${lang}`}>{lang === 'fi' ? 'Osta verkkokaupasta' : 'Buy in the shop'} <span aria-hidden="true">→</span></a>
               <a className="secondary" href="#menu">{t.hero.secondary}</a>
             </div>
           </div>
