@@ -239,20 +239,6 @@ const [blogPosts, setBlogPosts] = useState<
 
 const t = content[lang];
 const cateringShopUrl = `https://quickbar.fi/t/kiikkucatering?lang=${lang}`;
-const cateringShopCard = (
-  <aside className="catering-shop-card">
-    <Image
-      src="/images/kiikku-catering.webp"
-      alt=""
-      width={720}
-      height={540}
-      sizes="(max-width: 900px) 100vw, 280px"
-    />
-    <h3 className="serif">{t.catering.shopTitle}</h3>
-    <p>{t.catering.shopDescription}</p>
-    <a className="primary" href={cateringShopUrl}>{t.catering.shopLink}</a>
-  </aside>
-);
 
 useEffect(() => {
   client
@@ -340,93 +326,62 @@ useEffect(() => {
       <section className="hero" id="top">
         <Image src="/images/hero-greenhouse.jpg" alt="Kahvila Kiikku summer atmosphere" fill className="hero-bg" priority />
         <div className="container hero-grid">
-          <div>
+          <div className="hero-intro">
             <p className="eyebrow">{t.hero.eyebrow}</p>
             <h1 className="serif">{t.hero.title}</h1>
             <h2 className="serif">{t.hero.subtitle}</h2>
             <p>{t.hero.text}</p>
             <div className="cta-row">
-              <a className="primary" href="#kiikku">{t.hero.primary} <span>→</span></a>
+              <a className="secondary" href="#kiikku">{t.hero.primary} <span>→</span></a>
               <a className="secondary" href="#menu">{t.hero.secondary}</a>
             </div>
           </div>
-          <div className="desktop-hero-cards">
-            <aside className="desktop-blog-card">
-              <div className="float-icon">✉</div>
-              <p className="blog-label">KIIKUN BLOGI</p>
-              <h3 className="serif">{t.hero.eventTitle}</h3>
-              <p>{t.hero.eventText}</p>
-              {blogPosts.length > 0 && (
-                <div className="blog-list">
-                 {blogPosts.map((post) => (
-                   <article className="blog-item" key={`${post.publishedAt}-${post.title}`}>
-                      <time>
-                        {new Date(post.publishedAt).toLocaleDateString(
-                          lang === 'fi' ? 'fi-FI' : 'en-GB'
-                       )}
-                      </time>
-                       <h4>
-                         {post.slug?.current ? (
-                           <a href={`/blogi/${post.slug.current}`}>
-                             {post.title}
-                           </a>
-                         ) : (
-                           post.title
-                         )}
-                        </h4>
-                        {post.excerpt && <p>{post.excerpt}</p>}
-                    </article>
-                   ))}
-              </div>
-              )}
-  
-              <a className="dark-button" href="mailto:kahvilakiikku@gmail.com">
-                {t.hero.email}
-              </a>
-            </aside>
-            {cateringShopCard}
-          </div>
+          <section className="catering-shop-card" aria-labelledby="catering-shop-heading">
+            <Image
+              src="/images/kiikku-catering.webp"
+              alt=""
+              width={720}
+              height={540}
+              sizes="(max-width: 900px) calc(100vw - 32px), (max-width: 1220px) 42vw, 500px"
+            />
+            <h2 className="serif" id="catering-shop-heading">{t.catering.shopTitle}</h2>
+            <p>{t.catering.shopDescription}</p>
+            <a className="primary" href={cateringShopUrl}>
+              {t.catering.shopLink} <span aria-hidden="true">→</span>
+            </a>
+          </section>
         </div>
       </section>
-      
-      <section className="mobile-blog-section">
-        <div className="container mobile-hero-cards">
-          <div className="mobile-blog-card">
-           <div className="float-icon">✉</div>
-            <h3 className="serif">{t.hero.eventTitle}</h3>
+
+      <section className="home-blog-section" aria-labelledby="home-blog-heading">
+        <div className="container home-blog-grid">
+          <div className="home-blog-intro">
+            <h2 className="serif" id="home-blog-heading">{t.hero.eventTitle}</h2>
             <p>{t.hero.eventText}</p>
-
-            {blogPosts.length > 0 && (
-             <div className="blog-list">
-               {blogPosts.map((post) => (
-                  <article className="blog-item" key={`${post.publishedAt}-${post.title}`}>
-                    <time>
-                      {new Date(post.publishedAt).toLocaleDateString(
-                        lang === 'fi' ? 'fi-FI' : 'en-GB'
-                      )}
-                    </time>
-
-                    <h4>
-                      {post.slug?.current ? (
-                        <a href={`/blogi/${post.slug.current}`}>{post.title}</a>
-                      ) : (
-                        post.title
-                      )}
-                    </h4>
-
-                    {post.excerpt && <p>{post.excerpt}</p>}
-                  </article>
-                 ))}
-              </div>
-            )}
-
             <a className="dark-button" href="mailto:kahvilakiikku@gmail.com">
               {t.hero.email}
             </a>
           </div>
-          {cateringShopCard}
+          {blogPosts.length > 0 && (
+            <div className="blog-list">
+              {blogPosts.map((post) => (
+                <article className="blog-item" key={post.slug?.current || `${post.publishedAt}-${post.title}`}>
+                  <time dateTime={post.publishedAt}>
+                    {new Date(post.publishedAt).toLocaleDateString(lang === 'fi' ? 'fi-FI' : 'en-GB')}
+                  </time>
+                  <h3>
+                    {post.slug?.current ? (
+                      <a href={`/blogi/${post.slug.current}`}>{post.title}</a>
+                    ) : post.title}
+                  </h3>
+                  {post.excerpt && <p>{post.excerpt}</p>}
+                </article>
+              ))}
+            </div>
+          )}
         </div>
       </section>
+
       <section className="split" id="kiikku">
         <div className="container split-grid">
           <div className="rounded-img">
