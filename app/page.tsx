@@ -330,7 +330,7 @@ useEffect(() => {
             <p className="eyebrow">{t.hero.eyebrow}</p>
             <h1 className="serif">Moonlight Barbeque</h1>
             <h2 className="serif">{lang === 'fi' ? 'Grilli-ilta Kiikun pergolassa' : 'Winter grill dinner at Kiikku'}</h2>
-            <p>{lang === 'fi' ? 'Alkaen 65 €/hlö · 8–20 henkilöä' : 'From €65 per person · 8–20 guests'}</p>
+            <p>{lang === 'fi' ? '65 €/hlö · 8–20 henkilöä' : '€65 per person · 8–20 guests'}</p>
             <div className="cta-row">
               <a className="primary" href={`https://quickbar.fi/t/kiikkucatering/p/kiikku-moonlight-barbeque?lang=${lang}`}>{lang === 'fi' ? 'Osta verkkokaupasta' : 'Buy in the shop'} <span aria-hidden="true">→</span></a>
               <a className="secondary" href="#menu">{t.hero.secondary}</a>
