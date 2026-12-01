@@ -37,12 +37,10 @@ const content = {
     },
     welcome: {
       label: 'Welcome to Kahvila Kiikku',
-      title: 'A place to stay for a moment — or a little longer',
+      title: 'Winter coffee in Hupisaaret',
       paragraphs: [
-        "In the middle of Oulu's beautiful park scenery, surrounded by the greenery of Hupisaaret City Park, Kahvila Kiikku is waiting — a place where you can pause for a short while or settle in for longer.",
-        'We serve a daily changing selection of sweet pastries, savoury bites, specialty coffees and refreshing drinks. Our selection brings together seasonal flavours, local treats and coffee moments that taste a little better than usual.',
-        'The Hupisaaret playground next to Kiikku makes a visit enjoyable for the whole family — while the little ones play, adults can sit down for a coffee and enjoy the park atmosphere.',
-        'Come for coffee, brunch or an ice cream stop. For us, what matters most is good taste, a relaxed atmosphere and enjoying time together.',
+        'Warm up with coffee and a pastry on your walk through the park. During winter the café opens on weekends, weather permitting.',
+        'Check the blog or Instagram for opening hours before you visit. Groups can book a grill dinner in the pergola in advance.',
       ],
     },
     highlights: {
@@ -139,12 +137,10 @@ const content = {
     },
     welcome: {
       label: 'Tervetuloa Kahvila Kiikkuun',
-      title: 'Paikka, jossa voi viipyä hetken tai vähän pidempään',
+      title: 'Talvikahville Hupisaarille',
       paragraphs: [
-        'Keskellä Oulun kauneinta puistomaisemaa, Hupisaarten kaupunginpuiston vehreydessä, odottaa Kahvila Kiikku — paikka jossa voi viipyä hetken tai vähän pidempään.',
-        'Tarjoilemme päivittäin vaihtuvan valikoiman makeita leivonnaisia, suolaista purtavaa, erikoiskahveja ja virkistäviä juomia. Valikoimastamme löytyy sesongin makuja, paikallisia herkkuja ja kahvihetkiä, jotka maistuvat vähän tavallista paremmilta.',
-        'Kiikun vieressä sijaitseva Hupisaarten leikkipuisto tekee vierailusta elämyksen koko perheelle — samalla kun pienimmät viihtyvät leikeissä, aikuiset voivat istahtaa hetkeksi nauttimaan kahvista ja puiston tunnelmasta.',
-        'Tule kahville, brunssille tai piipahtamaan jäätelölle. Meille tärkeintä on hyvä maku, rento tunnelma ja yhdessä viihtyminen.',
+        'Pysähdy puistokävelyllä kuumalle kahville ja leivonnaiselle. Talvikaudella Kiikku on auki viikonloppuisin säävarauksella.',
+        'Tarkista päivän aukiolo blogista tai Instagramista ennen lähtöä. Ryhmille katamme grillipöydän pergolaan ennakkotilauksesta.',
       ],
     },
     highlights: {
@@ -338,7 +334,7 @@ useEffect(() => {
           </div>
           <section className="catering-shop-card" aria-labelledby="catering-shop-heading">
             <Image
-              src="/images/kiikku-catering.webp"
+              src="/images/moonlight-menu.webp"
               alt=""
               width={720}
               height={540}
@@ -385,7 +381,7 @@ useEffect(() => {
       <section className="split" id="kiikku">
         <div className="container split-grid">
           <div className="rounded-img">
-            <Image src="/images/greenhouse-day.jpg" alt="Kahvila Kiikku interior" width={900} height={1200} />
+            <Image src="/images/kiikku-talvikahvi.webp" alt={lang === 'fi' ? 'Kuumaa kahvia ja korvapuusteja talvisessa pergolassa' : 'Hot coffee and cinnamon buns in the winter pergola'} width={900} height={1200} />
           </div>
           <div>
             <p className="label">{t.welcome.label}</p>
