@@ -1286,16 +1286,24 @@ footer {
   }
 }
 
-.winter-photo-note {
-  display: block;
-  width: fit-content;
-  margin: 0 0 .65rem;
-  padding: .2rem .55rem;
-  border-radius: .3rem;
-  background: #10233e;
-  color: #fff;
-  font: 500 .78rem/1.5 system-ui, sans-serif;
+.hero { min-height: 0; padding: 130px 0 38px; background: #101c2a; }
+.hero::after { display: none; }
+.hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); }
+.grill-film { display: block; width: auto; height: auto; max-width: 100%; max-height: 540px; aspect-ratio: 9 / 16; margin: auto; border-radius: 14px; background: #08111c; }
+.catering-shop-wrap { padding-block: 28px; }
+.catering-shop-card { display: grid; grid-template-columns: minmax(180px, 30%) 1fr; gap: 8px 26px; align-items: center; }
+.catering-shop-card img { grid-row: 1 / 4; width: 100%; height: 230px; object-fit: contain; background: #f5f0e9; margin: 0; }
+.catering-shop-card .primary { width: fit-content; gap: 1em; }
+#kiikku .rounded-img img { height: auto; width: 100%; }
+@media (max-width: 900px) {
+  .hero { padding: 112px 0 24px; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .hero-intro h1 { font-size: clamp(36px, 9.5vw, 58px); }
+  .hero-intro h2 { font-size: clamp(22px, 5vw, 32px); margin-top: 8px; }
+  .grill-film { max-height: min(52svh, 440px); }
+  .catering-shop-card { display: flex; align-items: stretch; }
+  .catering-shop-card img { order: 0; width: 100%; height: 220px; }
 }
-.rounded-img:has(.winter-photo-note) { position: relative; }
-.rounded-img .winter-photo-note { position: absolute; bottom: .4rem; left: .75rem; }
-@media (max-width: 900px) { .catering-shop-card .winter-photo-note { order: 2; } }
+
+.nav { position: sticky; background: #101c2a; }
+.hero { padding-top: 28px; }

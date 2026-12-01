@@ -223,6 +223,14 @@ const eventSubject = {
 export default function Home() {
 const [lang, setLang] = useState<Lang>('fi');
 const [menuOpen, setMenuOpen] = useState(false);
+const [playGrill, setPlayGrill] = useState(false);
+useEffect(() => {
+  const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const sync = () => setPlayGrill(!preference.matches);
+  sync();
+  preference.addEventListener('change', sync);
+  return () => preference.removeEventListener('change', sync);
+}, []);
 const [blogPosts, setBlogPosts] = useState<
   {
     title: string;
@@ -320,10 +328,8 @@ useEffect(() => {
       </header>
 
       <section className="hero" id="top">
-        <Image src="/images/moonlight-talvi.webp" alt={lang === 'fi' ? 'Grillipöydän liekit Kiikun talvisessa pergolassa' : 'Flames at the grill table in Kiikku’s winter pergola'} fill className="hero-bg" priority />
         <div className="container hero-grid">
           <div className="hero-intro">
-            <small className="winter-photo-note">{lang === 'fi' ? 'Tekoälyllä luotu havainnekuva' : 'AI-generated illustration'}</small>
             <p className="eyebrow">{t.hero.eyebrow}</p>
             <h1 className="serif">Moonlight Barbeque</h1>
             <h2 className="serif">{lang === 'fi' ? 'Grilli-ilta Kiikun pergolassa' : 'Winter grill dinner at Kiikku'}</h2>
@@ -333,23 +339,29 @@ useEffect(() => {
               <a className="secondary" href="#menu">{t.hero.secondary}</a>
             </div>
           </div>
+          <video className="grill-film" key={String(playGrill)} autoPlay={playGrill} muted playsInline controls preload="metadata"
+            poster="/images/kiikku-grillituli.webp" aria-label={lang === 'fi' ? 'Liekit Kiikun grillipöydässä' : 'Flames at Kiikku’s grill table'}>
+            <source src="/images/kiikku-grillituli.mp4" type="video/mp4" />
+          </video>
+        </div>
+      </section>
+
+      <div className="container catering-shop-wrap">
           <section className="catering-shop-card" aria-labelledby="catering-shop-heading">
             <Image
-              src="/images/moonlight-menu.webp"
+              src="/images/kiikku-grillitarjoilu.webp"
               alt=""
               width={720}
               height={540}
               sizes="(max-width: 900px) calc(100vw - 32px), (max-width: 1220px) 42vw, 500px"
             />
-            <small className="winter-photo-note">{lang === 'fi' ? 'Tekoälyllä luotu havainnekuva' : 'AI-generated illustration'}</small>
             <h2 className="serif" id="catering-shop-heading">{t.catering.shopTitle}</h2>
             <p>{t.catering.shopDescription}</p>
             <a className="primary" href={cateringShopUrl}>
               {t.catering.shopLink} <span aria-hidden="true">→</span>
             </a>
           </section>
-        </div>
-      </section>
+      </div>
 
       <section className="home-blog-section" aria-labelledby="home-blog-heading">
         <div className="container home-blog-grid">
@@ -383,8 +395,7 @@ useEffect(() => {
       <section className="split" id="kiikku">
         <div className="container split-grid">
           <div className="rounded-img">
-            <Image src="/images/kiikku-talvipuisto.webp" alt={lang === 'fi' ? 'Lunta ja huurretta koivunoksilla sinisenä talvi-iltana' : 'Snow and frost on birch branches at blue hour'} width={900} height={1200} />
-            <small className="winter-photo-note">{lang === 'fi' ? 'Tekoälyllä luotu havainnekuva' : 'AI-generated illustration'}</small>
+            <Image src="/images/kiikku-talvijulkisivu.webp" alt={lang === 'fi' ? 'Kahvila Kiikun valaistu terassi talvi-iltana' : 'The illuminated terrace of Kahvila Kiikku on a winter evening'} width={2048} height={1536} />
           </div>
           <div>
             <p className="label">{t.welcome.label}</p>
