@@ -1334,3 +1334,24 @@ footer {
   }
   .moonlight-stage .hero-intro { top: 3%; }
 }
+
+.porridge-promo {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  margin-block: 2rem;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 18px;
+  background: #f7efe1;
+  color: #38291f;
+}
+.porridge-promo img { display: block; width: 100%; height: clamp(270px, 30vw, 380px); object-fit: cover; object-position: 50% 56%; }
+.porridge-copy { padding: clamp(1.3rem, 4vw, 3.5rem); }
+.porridge-copy h2 { margin: 0 0 1rem; color: #662d35; font-size: clamp(1.7rem, 3.6vw, 3rem); line-height: 1.1; }
+.porridge-copy p { margin: .4rem 0; }
+.porridge-copy p:last-child { margin-top: 1rem; }
+@media (max-width: 640px) {
+  .porridge-promo { grid-template-columns: 1fr; }
+  .porridge-promo img { height: clamp(210px, 66vw, 320px); }
+}

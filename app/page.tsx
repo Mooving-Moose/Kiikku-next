@@ -344,6 +344,16 @@ useEffect(() => {
         </div>
       </section>
 
+      <section className="container porridge-promo" aria-labelledby="porridge-title">
+        <Image src="/images/tuunattu-riisipuuro.webp" alt={lang === 'fi' ? 'Riisipuuroa piparilla, marjoilla ja mantelilastuilla' : 'Rice porridge topped with gingerbread, berries and flaked almonds'} width={760} height={1013} sizes="(max-width: 640px) 100vw, 440px" />
+        <div className="porridge-copy">
+          <h2 className="serif" id="porridge-title">{lang === 'fi' ? 'Tule herkuttelemaan tuunattua riisipuuroa' : 'Come and enjoy rice porridge with festive toppings'}</h2>
+          <p>{lang === 'fi' ? 'Lauantaina 12.12. ja 19.12. klo 10–18' : 'Saturdays 12 and 19 December, 10:00–18:00'}</p>
+          <p>{lang === 'fi' ? 'Sunnuntaina 13.12. ja 20.12. klo 10–16' : 'Sundays 13 and 20 December, 10:00–16:00'}</p>
+          <p><strong>{lang === 'fi' ? 'Myös vegaanisena!' : 'Vegan option available!'}</strong></p>
+        </div>
+      </section>
+
       <div className="container catering-shop-wrap">
           <section className="catering-shop-card" aria-labelledby="catering-shop-heading">
             <Image
