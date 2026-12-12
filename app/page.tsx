@@ -184,7 +184,7 @@ const content = {
       title: 'Cateringia juhliin ja kokouksiin Oulussa',
       description: 'Suunnittelemme tilaisuuteesi sopivat tarjoilut kokouskahveista juhlabuffettiin. Samalla voit kysyä vuokra-astioita ja kuljetusta juhlapaikalle.',
       request: 'Pyydä catering-tarjous',
-      shopTitle: 'Verkkokauppa',
+      shopTitle: 'Catering Oulussa',
       shopDescription: 'Tutustu catering-menuihin, vuokra-astioihin ja kuljetukseen.',
       shopLink: 'Avaa catering-verkkokauppa',
       contact: 'Kerro tilaisuuden päivämäärä, henkilömäärä ja paikka.',
@@ -274,7 +274,7 @@ useEffect(() => {
           <nav className="links" aria-label="Main navigation">
             <a href="#menu">{t.nav.menu}</a>
             <a href="#hupikioski">{t.nav.hupikioski}</a>
-            <a href={cateringShopUrl}>{t.nav.catering}</a>
+            <a href={lang === 'fi' ? '/catering' : cateringShopUrl}>{t.nav.catering}</a>
             <a href="#events">{t.nav.events}</a>
             <a href="#location">{t.nav.location}</a>
             <a href="#contact">{t.nav.contact}</a>
@@ -319,7 +319,7 @@ useEffect(() => {
           <nav className="mobile-nav-panel" aria-label="Mobile navigation">
             <a href="#menu" onClick={() => setMenuOpen(false)}>{t.nav.menu}</a>
             <a href="#hupikioski" onClick={() => setMenuOpen(false)}>{t.nav.hupikioski}</a>
-            <a href={cateringShopUrl} onClick={() => setMenuOpen(false)}>{t.nav.catering}</a>
+            <a href={lang === 'fi' ? '/catering' : cateringShopUrl} onClick={() => setMenuOpen(false)}>{t.nav.catering}</a>
             <a href="#events" onClick={() => setMenuOpen(false)}>{t.nav.events}</a>
             <a href="#location" onClick={() => setMenuOpen(false)}>{t.nav.location}</a>
             <a href="#contact" onClick={() => setMenuOpen(false)}>{t.nav.contact}</a>
@@ -364,8 +364,8 @@ useEffect(() => {
               height={540}
               sizes="(max-width: 900px) calc(100vw - 32px), (max-width: 1220px) 42vw, 500px"
             />
-            <h2 className="serif" id="catering-shop-heading">{t.catering.shopTitle}</h2>
-            <p>{t.catering.shopDescription}</p>
+            <h2 className="serif" id="catering-shop-heading"><a href={lang === 'fi' ? '/catering' : cateringShopUrl}>{t.catering.shopTitle}</a></h2>
+            <p>{lang === 'fi' ? <a href="/catering" style={{textDecoration:'underline'}}>Tutustu menuihin, hintoihin ja astiavuokraukseen</a> : t.catering.shopDescription}</p>
             <a className="primary" href={cateringShopUrl}>
               {t.catering.shopLink} <span aria-hidden="true">→</span>
             </a>

@@ -3,9 +3,9 @@ import './globals.css';
 import { Analytics } from '@vercel/analytics/react';
 
 export const metadata: Metadata = {
-  title: 'Kahvila Kiikku | Hupisaarten kaupunginpuisto, Oulu',
+  title: 'Kahvila Kiikku – kahvila ja catering Oulussa',
   description:
-    'Kahvila Kiikku in Hupisaaret City Park, Oulu. Coffee, pastries, grill favourites, wine, beer, cocktails, private events and Hupikioski theatre refreshments.',
+    'Kahvila Kiikku Oulun Hupisaarilla. Tule kahville, varaa grilli-ilta tai tilaa pitopalvelu juhliin ja kokouksiin. Tutustu catering-menuihin ja hintoihin.',
 };
 
 export default function RootLayout({

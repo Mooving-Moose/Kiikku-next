@@ -1,0 +1,24 @@
+.kiikku-food nav, .kiikku-food footer { background:var(--deep); color:var(--white); padding:18px 0; }
+.kiikku-food nav div,.kiikku-food footer div { display:flex; flex-wrap:wrap; gap:20px; align-items:center; }
+.kiikku-food nav a:first-child, .kiikku-food footer strong { margin-right:auto; }
+.kiikku-food nav img { width:110px; }
+.kiikku-food > .container { padding:clamp(24px,5vw,70px) 0; }
+.kiikku-food h1,.kiikku-food h2 { color:var(--deep); line-height:1.04; text-wrap:balance; overflow-wrap:anywhere; }
+.kiikku-food h1 { font-size:clamp(2.35rem,5vw,4.7rem); margin:20px 0; }
+.kiikku-food h2 { font-size:clamp(1.9rem,3vw,3rem); margin:0 0 16px; }
+.kiikku-food p { max-width:65ch; line-height:1.65; font-size:1.08rem; margin:16px 0 24px; }
+.food-lead { display:grid; grid-template-columns:1fr 1fr; gap:5%; align-items:center; margin-bottom:52px; }
+.food-lead>img { width:100%; max-height:540px; object-fit:cover; border-radius:20px; }
+.food-details { white-space:pre-line; }
+.food-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr)); gap:26px; margin:28px 0; }
+.food-grid a { display:flex; flex-direction:column; gap:8px; color:var(--deep); }
+.food-grid strong { font:500 1.65rem/1.12 Georgia,serif; }
+.food-grid img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:16px; margin-bottom:6px; }
+.kiikku-food aside { margin-top:46px; padding:clamp(20px,4vw,48px); background:var(--white); border-radius:18px; }
+.food-link,.kiikku-food aside a,.food-grid a:hover strong { text-decoration:underline; text-underline-offset:4px; }
+@media(max-width:720px) {
+  .food-lead { grid-template-columns:1fr; gap:24px; }
+  .kiikku-food nav div { font-size:.86rem; gap:12px; }
+  .kiikku-food nav img { width:78px; }
+  .kiikku-food footer div { flex-direction:column; align-items:start; }
+}
