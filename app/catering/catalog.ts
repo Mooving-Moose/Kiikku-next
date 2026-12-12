@@ -46,11 +46,16 @@ export function photo(p: Product) {
     return url.protocol === 'https:' ? url.href : '';
   } catch { return ''; }
 }
-export function price(p: Product) {
-  if (Number(p.base_price) <= 0) return 'Pyydä tarjous';
-  return Number(p.base_price).toLocaleString('fi-FI',{style:'currency',currency:'EUR'}) + ' / ' + (p.order_unit === 'henkilo' ? 'hlö' : p.order_unit);
+export function unit(p:Product,en:boolean,plural=false) {
+  if(!en) return p.order_unit==='henkilo'?'hlö':p.order_unit;
+  if(p.order_unit==='henkilo') return plural?'people':'person';
+  return (p.order_unit==='pkt'?'pack':'item')+(plural?'s':'');
 }
-export function meta(title: string, description: string, path: string, image?: string) {
+export function price(p:Product,en=false) {
+  if(Number(p.base_price)<=0) return en?'Request a quote':'Pyydä tarjous';
+  return Number(p.base_price).toLocaleString(en?'en-IE':'fi-FI',{style:'currency',currency:'EUR'})+' / '+unit(p,en);
+}
+export function meta(title: string, description: string, path: string, image?: string,en=false) {
   const url = site + path;
-  return { title, description, alternates:{ canonical:url }, openGraph:{title,description,url,locale:'fi_FI',images:image ? [image] : []} };
+  return { title, description, alternates:{ canonical:url,languages:{fi:site+path.replace(/^\/en\//,"/"),en:site+"/en"+path.replace(/^\/en\//,"/")} }, openGraph:{title,description,url,locale:en?'en_GB':'fi_FI',images:image ? [image] : []} };
 }

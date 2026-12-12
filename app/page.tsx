@@ -222,6 +222,9 @@ const eventSubject = {
 
 export default function Home() {
 const [lang, setLang] = useState<Lang>('fi');
+useEffect(() => {
+  if(new URLSearchParams(window.location.search).get('lang')==='en') setLang('en');
+}, []);
 const [menuOpen, setMenuOpen] = useState(false);
 const [playGrill, setPlayGrill] = useState(false);
 useEffect(() => {
@@ -274,7 +277,7 @@ useEffect(() => {
           <nav className="links" aria-label="Main navigation">
             <a href="#menu">{t.nav.menu}</a>
             <a href="#hupikioski">{t.nav.hupikioski}</a>
-            <a href={lang === 'fi' ? '/catering' : cateringShopUrl}>{t.nav.catering}</a>
+            <a href={lang === 'fi' ? '/catering' : '/en/catering'}>{t.nav.catering}</a>
             <a href="#events">{t.nav.events}</a>
             <a href="#location">{t.nav.location}</a>
             <a href="#contact">{t.nav.contact}</a>
@@ -319,7 +322,7 @@ useEffect(() => {
           <nav className="mobile-nav-panel" aria-label="Mobile navigation">
             <a href="#menu" onClick={() => setMenuOpen(false)}>{t.nav.menu}</a>
             <a href="#hupikioski" onClick={() => setMenuOpen(false)}>{t.nav.hupikioski}</a>
-            <a href={lang === 'fi' ? '/catering' : cateringShopUrl} onClick={() => setMenuOpen(false)}>{t.nav.catering}</a>
+            <a href={lang === 'fi' ? '/catering' : '/en/catering'} onClick={() => setMenuOpen(false)}>{t.nav.catering}</a>
             <a href="#events" onClick={() => setMenuOpen(false)}>{t.nav.events}</a>
             <a href="#location" onClick={() => setMenuOpen(false)}>{t.nav.location}</a>
             <a href="#contact" onClick={() => setMenuOpen(false)}>{t.nav.contact}</a>
@@ -364,8 +367,8 @@ useEffect(() => {
               height={540}
               sizes="(max-width: 900px) calc(100vw - 32px), (max-width: 1220px) 42vw, 500px"
             />
-            <h2 className="serif" id="catering-shop-heading"><a href={lang === 'fi' ? '/catering' : cateringShopUrl}>{t.catering.shopTitle}</a></h2>
-            <p>{lang === 'fi' ? <a href="/catering" style={{textDecoration:'underline'}}>Tutustu menuihin, hintoihin ja astiavuokraukseen</a> : t.catering.shopDescription}</p>
+            <h2 className="serif" id="catering-shop-heading"><a href={lang === 'fi' ? '/catering' : '/en/catering'}>{t.catering.shopTitle}</a></h2>
+            <p>{lang === 'fi' ? <a href="/catering" style={{textDecoration:'underline'}}>Tutustu menuihin, hintoihin ja astiavuokraukseen</a> : <a href="/en/catering" style={{textDecoration:"underline"}}>{t.catering.shopDescription}</a>}</p>
             <a className="primary" href={cateringShopUrl}>
               {t.catering.shopLink} <span aria-hidden="true">→</span>
             </a>
