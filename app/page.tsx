@@ -245,6 +245,19 @@ const [blogPosts, setBlogPosts] = useState<
 >([]);
 
 const t = content[lang];
+const [isDec19, setIsDec19] = useState(false);
+useEffect(() => {
+  const helsinki = new Intl.DateTimeFormat('sv-SE', {
+    timeZone: 'Europe/Helsinki', year: 'numeric', month: '2-digit', day: '2-digit',
+  });
+  const checkDate = () => setIsDec19(helsinki.format(new Date()) === '2026-12-19');
+  checkDate();
+  const remaining = Date.parse('2026-12-19T22:00:00Z') - Date.now();
+  if (remaining <= 0 || remaining > 86400000) return;
+  const timer = window.setTimeout(checkDate, remaining);
+  return () => window.clearTimeout(timer);
+}, []);
+const specialHours = lang === 'fi' ? 'Lauantaina 19.12. klo 10–16' : 'Saturday 19 December, 10:00–16:00';
 const cateringShopUrl = `https://quickbar.fi/t/kiikkucatering?lang=${lang}`;
 
 useEffect(() => {
@@ -267,7 +280,7 @@ useEffect(() => {
     <main>
       <header className="nav">
         <div className="top-strip">
-          <span>{t.topStrip[0]}</span>
+          <span>{isDec19 ? specialHours : t.topStrip[0]}</span>
           <span>{t.topStrip[1]}</span>
         </div>
         <div className="nav-inner">
@@ -351,8 +364,8 @@ useEffect(() => {
         <Image src="/images/tuunattu-riisipuuro.webp" alt={lang === 'fi' ? 'Riisipuuroa piparilla, marjoilla ja mantelilastuilla' : 'Rice porridge topped with gingerbread, berries and flaked almonds'} width={760} height={1013} sizes="(max-width: 640px) 100vw, 440px" />
         <div className="porridge-copy">
           <h2 className="serif" id="porridge-title">{lang === 'fi' ? 'Tule herkuttelemaan tuunattua riisipuuroa' : 'Come and enjoy rice porridge with festive toppings'}</h2>
-          <p>{lang === 'fi' ? 'Lauantaina 12.12. ja 19.12. klo 10–18' : 'Saturdays 12 and 19 December, 10:00–18:00'}</p>
-          <p>{lang === 'fi' ? 'Sunnuntaina 13.12. ja 20.12. klo 10–16' : 'Sundays 13 and 20 December, 10:00–16:00'}</p>
+          <p>{specialHours}</p>
+          <p>{lang === 'fi' ? 'Sunnuntaina 20.12. klo 10–16' : 'Sunday 20 December, 10:00–16:00'}</p>
           <p><strong>{lang === 'fi' ? 'Myös vegaanisena!' : 'Vegan option available!'}</strong></p>
         </div>
       </section>
@@ -583,7 +596,7 @@ useEffect(() => {
 
       <div className="info-card hours">
         <strong>{t.location.hours}</strong>
-        <span>{t.location.hoursText}</span>
+        <span>{isDec19 ? specialHours : t.location.hoursText}</span>
       </div>
 
       <div className="map-section">
