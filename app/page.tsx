@@ -9,8 +9,8 @@ type Lang = 'en' | 'fi';
 
 const KIIKKU_ADDRESS = 'Hupisaarten Kaupunginpuisto, 90100 Oulu';
 const KIIKKU_MAPS_QUERY = 'Hupisaarten Kaupunginpuisto, 90100 Oulu';
-const KIIKKU_HOURS_FI = 'Talvikaudella 2026–2027 olemme auki viikonloppuisin säävarauksella. Tarkista aukiolo blogistamme tai Instagram-sivuiltamme!';
-const KIIKKU_HOURS_EN = 'During the 2026–2027 winter season, we’re open on weekends, weather permitting. Check our blog or Instagram for the latest opening hours!';
+const KIIKKU_HOURS_FI = 'Kiikku on suljettu talvikauden ajan ja avautuu jälleen maaliskuussa.';
+const KIIKKU_HOURS_EN = 'Kiikku is closed for the winter and will reopen in March.';
 
 const content = {
   en: {
@@ -37,10 +37,10 @@ const content = {
     },
     welcome: {
       label: 'Welcome to Kahvila Kiikku',
-      title: 'Winter coffee in Hupisaaret',
+      title: 'See you in March!',
       paragraphs: [
-        'Warm up with coffee and a pastry on your walk through the park. During winter the café opens on weekends, weather permitting.',
-        'Check the blog or Instagram for opening hours before you visit. Groups can book a grill dinner in the pergola in advance.',
+        'Join us again in March for coffee and a pastry on your walk through the park.',
+        'Groups can book a grill dinner in the pergola in advance.',
       ],
     },
     highlights: {
@@ -137,10 +137,10 @@ const content = {
     },
     welcome: {
       label: 'Tervetuloa Kahvila Kiikkuun',
-      title: 'Talvikahville Hupisaarille',
+      title: 'Nähdään maaliskuussa!',
       paragraphs: [
-        'Pysähdy puistokävelyllä kuumalle kahville ja leivonnaiselle. Talvikaudella Kiikku on auki viikonloppuisin säävarauksella.',
-        'Tarkista päivän aukiolo blogista tai Instagramista ennen lähtöä. Ryhmille katamme grillipöydän pergolaan ennakkotilauksesta.',
+        'Maaliskuussa voit taas poiketa puistokävelyllä kuumalle kahville ja leivonnaiselle.',
+        'Ryhmille katamme grillipöydän pergolaan ennakkotilauksesta.',
       ],
     },
     highlights: {
@@ -245,19 +245,6 @@ const [blogPosts, setBlogPosts] = useState<
 >([]);
 
 const t = content[lang];
-const [isDec19, setIsDec19] = useState(false);
-useEffect(() => {
-  const helsinki = new Intl.DateTimeFormat('sv-SE', {
-    timeZone: 'Europe/Helsinki', year: 'numeric', month: '2-digit', day: '2-digit',
-  });
-  const checkDate = () => setIsDec19(helsinki.format(new Date()) === '2026-12-19');
-  checkDate();
-  const remaining = Date.parse('2026-12-19T22:00:00Z') - Date.now();
-  if (remaining <= 0 || remaining > 86400000) return;
-  const timer = window.setTimeout(checkDate, remaining);
-  return () => window.clearTimeout(timer);
-}, []);
-const specialHours = lang === 'fi' ? 'Lauantaina 19.12. klo 10–16' : 'Saturday 19 December, 10:00–16:00';
 const cateringShopUrl = `https://quickbar.fi/t/kiikkucatering?lang=${lang}`;
 
 useEffect(() => {
@@ -280,7 +267,7 @@ useEffect(() => {
     <main>
       <header className="nav">
         <div className="top-strip">
-          <span>{isDec19 ? specialHours : t.topStrip[0]}</span>
+          <span>{t.topStrip[0]}</span>
           <span>{t.topStrip[1]}</span>
         </div>
         <div className="nav-inner">
@@ -360,15 +347,9 @@ useEffect(() => {
         </div>
       </section>
 
-      <section className="container porridge-promo" aria-labelledby="porridge-title">
-        <Image src="/images/tuunattu-riisipuuro.webp" alt={lang === 'fi' ? 'Riisipuuroa piparilla, marjoilla ja mantelilastuilla' : 'Rice porridge topped with gingerbread, berries and flaked almonds'} width={760} height={1013} sizes="(max-width: 640px) 100vw, 440px" />
-        <div className="porridge-copy">
-          <h2 className="serif" id="porridge-title">{lang === 'fi' ? 'Tule herkuttelemaan tuunattua riisipuuroa' : 'Come and enjoy rice porridge with festive toppings'}</h2>
-          <p>{specialHours}</p>
-          <p>{lang === 'fi' ? 'Sunnuntaina 20.12. klo 10–16' : 'Sunday 20 December, 10:00–16:00'}</p>
-          <p><strong>{lang === 'fi' ? 'Myös vegaanisena!' : 'Vegan option available!'}</strong></p>
-        </div>
-      </section>
+      <div className="container" style={{ textAlign: 'center', paddingBlock: '1.5rem' }}>
+        <p className="serif" style={{ fontSize: 'clamp(1.3rem, 3vw, 2rem)', lineHeight: 1.3, margin: '0 auto', maxWidth: '36ch' }}>{t.location.hoursText}</p>
+      </div>
 
       <div className="container catering-shop-wrap">
           <section className="catering-shop-card" aria-labelledby="catering-shop-heading">
@@ -596,7 +577,7 @@ useEffect(() => {
 
       <div className="info-card hours">
         <strong>{t.location.hours}</strong>
-        <span>{isDec19 ? specialHours : t.location.hoursText}</span>
+        <span>{t.location.hoursText}</span>
       </div>
 
       <div className="map-section">
